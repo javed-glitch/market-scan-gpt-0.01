@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-01T00:16:11Z",
+ "asOf": "2026-12-01T15:35:02Z",
  "note": "Schedule only, derived from the market scan. Tracking began 2026-11-20; earlier weeks are not counted.",
  "symbols": {
   "AMAT": {
@@ -64,11 +64,11 @@
    },
    "episodeStart": "2026-11-24",
    "lastSeen": "2026-12-01",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 413,
    "plannedTactical": 0,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Optimism",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -88,34 +88,6 @@
     }
    ],
    "weeksActive": 2,
-   "zone": "ADD"
-  },
-  "APP": {
-   "capCore": 1500,
-   "capTactical": 1500,
-   "dueThisWeek": {
-    "core": 225,
-    "tactical": 0,
-    "total": 225
-   },
-   "episodeStart": "2026-11-23",
-   "lastSeen": "2026-11-27",
-   "outRuns": 1,
-   "plannedCore": 225,
-   "plannedTactical": 0,
-   "stage": "Optimism",
-   "status": "paused",
-   "tranches": [
-    {
-     "core": 225,
-     "plannedCore": 225,
-     "plannedTactical": 0,
-     "tactical": 0,
-     "week": "2026-W48",
-     "zone": "ADD"
-    }
-   ],
-   "weeksActive": 1,
    "zone": "HOLD"
   },
   "AVGO": {
@@ -172,11 +144,11 @@
    },
    "episodeStart": "2026-11-20",
    "lastSeen": "2026-12-01",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 863,
    "plannedTactical": 1500,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Optimism",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -212,7 +184,7 @@
     }
    ],
    "weeksActive": 3,
-   "zone": "ADD"
+   "zone": "HOLD"
   },
   "GOOGL": {
    "capCore": 1500,
