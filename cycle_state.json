@@ -1,19 +1,19 @@
 {
- "asOf": "2026-11-27T20:10:19Z",
+ "asOf": "2026-12-01T00:16:11Z",
  "note": "Schedule only, derived from the market scan. Tracking began 2026-11-20; earlier weeks are not counted.",
  "symbols": {
   "AMAT": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 675,
+   "plannedCore": 863,
    "plannedTactical": 1500,
    "stage": "Disbelief",
    "status": "due",
@@ -41,23 +41,31 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 2,
+   "weeksActive": 3,
    "zone": "ADD"
   },
   "AMD": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-24",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 225,
+   "plannedCore": 413,
    "plannedTactical": 0,
    "stage": "Disbelief",
    "status": "due",
@@ -69,9 +77,17 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 1,
+   "weeksActive": 2,
    "zone": "ADD"
   },
   "APP": {
@@ -84,11 +100,11 @@
    },
    "episodeStart": "2026-11-23",
    "lastSeen": "2026-11-27",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 225,
    "plannedTactical": 0,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Optimism",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -100,20 +116,20 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "ADD"
+   "zone": "HOLD"
   },
   "AVGO": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 450,
+   "plannedCore": 638,
    "plannedTactical": 0,
    "stage": "Disbelief",
    "status": "due",
@@ -133,23 +149,31 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 2,
+   "weeksActive": 3,
    "zone": "ADD"
   },
   "BE": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 675,
+   "plannedCore": 863,
    "plannedTactical": 1500,
    "stage": "Disbelief",
    "status": "due",
@@ -177,23 +201,31 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 2,
+   "weeksActive": 3,
    "zone": "ADD"
   },
   "GOOGL": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 450,
+   "plannedCore": 638,
    "plannedTactical": 1500,
    "stage": "Disbelief",
    "status": "due",
@@ -213,23 +245,31 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 2,
+   "weeksActive": 3,
    "zone": "ADD"
   },
   "MRVL": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 638,
+   "plannedCore": 826,
    "plannedTactical": 1500,
    "stage": "Disbelief",
    "status": "due",
@@ -257,23 +297,31 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 2,
+   "weeksActive": 3,
    "zone": "ADD"
   },
   "MU": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 675,
+   "plannedCore": 863,
    "plannedTactical": 1500,
    "stage": "Disbelief",
    "status": "due",
@@ -301,23 +349,31 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 2,
+   "weeksActive": 3,
    "zone": "ADD"
   },
   "NVDA": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 450,
+   "plannedCore": 638,
    "plannedTactical": 1500,
    "stage": "Disbelief",
    "status": "due",
@@ -337,23 +393,31 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
+    },
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 0,
+     "tactical": 0,
+     "week": "2026-W49",
+     "zone": "ADD"
     }
    ],
-   "weeksActive": 2,
+   "weeksActive": 3,
    "zone": "ADD"
   },
   "SMGB": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
-    "core": 225,
+    "core": 188,
     "tactical": 0,
-    "total": 225
+    "total": 188
    },
    "episodeStart": "2026-11-20",
-   "lastSeen": "2026-11-27",
+   "lastSeen": "2026-12-01",
    "outRuns": 0,
-   "plannedCore": 450,
+   "plannedCore": 638,
    "plannedTactical": 1500,
    "stage": "Disbelief",
    "status": "due",
@@ -373,41 +437,21 @@
      "tactical": 0,
      "week": "2026-W48",
      "zone": "ADD"
-    }
-   ],
-   "weeksActive": 2,
-   "zone": "ADD"
-  },
-  "TSLA": {
-   "capCore": 1500,
-   "capTactical": 1500,
-   "dueThisWeek": {
-    "core": 225,
-    "tactical": 0,
-    "total": 225
-   },
-   "episodeStart": "2026-11-25",
-   "lastSeen": "2026-11-26",
-   "outRuns": 1,
-   "plannedCore": 225,
-   "plannedTactical": 0,
-   "stage": "Belief",
-   "status": "paused",
-   "tranches": [
+    },
     {
-     "core": 225,
-     "plannedCore": 225,
+     "core": 188,
+     "plannedCore": 188,
      "plannedTactical": 0,
      "tactical": 0,
-     "week": "2026-W48",
+     "week": "2026-W49",
      "zone": "ADD"
     }
    ],
-   "weeksActive": 1,
-   "zone": "HOLD"
+   "weeksActive": 3,
+   "zone": "ADD"
   }
  },
  "version": 1,
- "week": "2026-W48",
- "weekStart": "2026-11-23"
+ "week": "2026-W49",
+ "weekStart": "2026-11-30"
 }
