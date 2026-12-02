@@ -222,20 +222,20 @@ const CYCLE_TABLE_ROWS = [
 const CYCLE_ACTION_MAP = {
   Euphoria:"TRIM", Thrill:"TRIM",
   Belief:"HOLD", Optimism:"HOLD", Hope:"HOLD", Anxiety:"HOLD", Complacency:"HOLD",
-  Panic:"ADD", Disbelief:"ADD", Denial:"ADD",
+  Panic:"WATCH (ADD)", Disbelief:"WATCH (ADD)", Denial:"WATCH (ADD)",
   Capitulation:"DOUBLE DOWN", Anger:"DOUBLE DOWN", Depression:"DOUBLE DOWN",
 };
 const CAT_COLORS = {
   TRIM:        ["var(--amber)","var(--amber-bg)"],
   HOLD:        ["var(--text-faint)","var(--surface2)"],
-  ADD:         ["var(--blue)","var(--blue-bg)"],
+  "WATCH (ADD)":["var(--blue)","var(--blue-bg)"],
   "DOUBLE DOWN":["var(--purple)","var(--purple-bg)"],
 };
 
 // HCO-77: card ids, stable ticker colours, jump-to-card
 function cardId(sym){ return "card-" + String(sym).replace(/[^A-Za-z0-9_-]/g, "_"); }
-// HCO-77 v2: amount to invest today, only for symbols in an ADD or DOUBLE DOWN stage
-function isAct(r){ const z = CYCLE_ACTION_MAP[r.stage_name]; return z === "ADD" || z === "DOUBLE DOWN"; }
+// HCO-77 v2: amount to invest today, only for symbols in a DOUBLE DOWN stage (ADD stages are WATCH (ADD) since 2 Dec 2026)
+function isAct(r){ const z = CYCLE_ACTION_MAP[r.stage_name]; return z === "DOUBLE DOWN"; }
 const TK_N = 12;
 function tkHash(s){ let h = 2166136261; for (const ch of s){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) % TK_N; }
 // Same ticker -> same colour on every render; only if two tickers in one stage row
@@ -310,6 +310,7 @@ function buildCycleSummary(results){
 function fmtGBP(n){ return "£"+Math.round(n).toLocaleString(); }
 
 function actionNow(r){
+  if ((r.cycle_zone||"").startsWith("WATCH")) return ["WATCH (ADD)","var(--blue-bg)","var(--blue)"];
   if (r.tactical_action === "BUY") return ["TACTICAL BUY","var(--red-bg)","var(--red)"];
   if ((r.core_action||"").includes("BUY")) return ["BUY DIPS","var(--green-bg)","var(--green)"];
   if ((r.core_action||"").includes("HOLD") && r.near_trigger) return ["HOLD / WAIT","var(--amber-bg)","var(--amber)"];
@@ -504,7 +505,7 @@ function paceStrip(sym){
   const planned = (p.plannedCore || 0) + (p.plannedTactical || 0), cap = (p.capCore || 0) + (p.capTactical || 0);
   const due = p.dueThisWeek ? p.dueThisWeek.total : 0;
   let msg;
-  if (p.status === "paused") msg = "Paused: not in ADD or DOUBLE DOWN today";
+  if (p.status === "paused") msg = "Paused: not in a DOUBLE DOWN stage today";
   else if (p.status === "capped") msg = `Cap reached · planned ${fmtGBP(planned)} of ${fmtGBP(cap)}`;
   else msg = `Week ${p.weeksActive} in this stage · due this week ${fmtGBP(due)} · planned ${fmtGBP(planned)} of ${fmtGBP(cap)}`;
   if (PACE.week && PACE.week !== wk) msg += ` <span class="pace-old">(schedule from ${PACE.asOf ? PACE.asOf.slice(0,10) : "earlier"})</span>`;

@@ -347,12 +347,12 @@ CYCLE_ACTION_MAP = {
     "Hope":        "HOLD",
     "Anxiety":     "HOLD",
     "Complacency": "HOLD",
-    "Panic":       "ADD",
+    "Panic":       "WATCH (ADD)",
     "Capitulation":"DOUBLE DOWN",
     "Anger":       "DOUBLE DOWN",
     "Depression":  "DOUBLE DOWN",
-    "Disbelief":   "ADD",
-    "Denial":      "ADD",
+    "Disbelief":   "WATCH (ADD)",
+    "Denial":      "WATCH (ADD)",
 }
 def cycle_action(stage_name): return CYCLE_ACTION_MAP.get(stage_name, "HOLD")
 
@@ -428,12 +428,16 @@ def determine_actions(stage_name, stage_idx, above_200ma, speed, vol_mult):
     tt = int(CAPITAL_PER_TICKER*0.50)
     if any(x in stage_name for x in ["Euphoria","Thrill"]):
         ca, cs = "HOLD", 0
+    elif CYCLE_ACTION_MAP.get(stage_name) == "WATCH (ADD)":
+        # owner, 2 Dec 2026: the ADD stages (Panic, Disbelief, Denial) are WATCH, no buying. A 60-day replay across 22 stocks found them no better than an average day
+        # (DOUBLE DOWN +19.2% against +13.7%), and the S2 hybrid back test already ignores them. Price zones on the card are unchanged.
+        ca, cs = "WATCH (ADD)", 0
     elif above_200ma:
         ca = "BUY dips"; cs = round(min(300,ct*0.20)*vol_mult)
     else:
         ca = "HOLD (below 200MA)"; cs = round(min(150,ct*0.10)*vol_mult)
-    if (any(x in stage_name for x in ["Panic","Capitulation","Anger"])
-            or stage_idx in [8,9,10]):
+    if (any(x in stage_name for x in ["Capitulation","Anger"])
+            or stage_idx in [9,10]):   # Panic (idx 8) switched off 2 Dec 2026: it is a WATCH (ADD) stage now; tweak if the rule proves too tight
         ta = "BUY"
         base = {"Slow":300,"Medium":600}.get(speed,1000)
         ts   = round(min(base*vol_mult,tt))
@@ -442,6 +446,8 @@ def determine_actions(stage_name, stage_idx, above_200ma, speed, vol_mult):
     return ca, cs, ta, ts, ct, tt
 
 def action_now(r):
+    if str(r.get("cycle_zone","")).startswith("WATCH"):
+        return "WATCH (ADD)", B_FG, B_BG
     if r["tactical_action"] == "BUY":          return "TACTICAL BUY", R_FG, R_BG
     if "BUY" in r["core_action"]:              return "BUY DIPS",     G_FG, G_BG
     if ("HOLD" in r["core_action"]
@@ -1252,7 +1258,7 @@ def main():
               if r.get("override",{}).get("status") in
               ("PERMITTED","HIGH_CONVICTION","DOUBLE_CONFIRM")]
     trim_zone = [r["symbol"] for r in results if r["cycle_zone"]=="TRIM"]
-    add_zone  = [r["symbol"] for r in results if r["cycle_zone"]=="ADD"]
+    add_zone  = [r["symbol"] for r in results if str(r["cycle_zone"]).startswith("WATCH")]
     dd_zone   = [r["symbol"] for r in results if r["cycle_zone"]=="DOUBLE DOWN"]
 
     for idx, page_results in enumerate(pages, 1):
