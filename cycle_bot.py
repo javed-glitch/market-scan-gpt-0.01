@@ -274,7 +274,19 @@ def split_adjust(df, symbol):
         idx = df.index
         lo = (idx.min().tz_convert(None) if idx.min().tzinfo else idx.min())
         known = _recent_splits(symbol)
-        cands = known if known is not None else _detect_splits_in_series(df)
+        cands = list(known or [])
+        # 2 Dec 2026: on GitHub's runner Yahoo answers but its split list can come back empty (the second MLI attempt applied nothing), so the series is also checked for a split-shaped gap, and each one
+        # is CONFIRMED against Yahoo's own split-adjusted close for that day: TD close / Yahoo close near the ratio means TD is unadjusted (adjust); near 1 means a real price move (leave alone).
+        for d, ratio in _detect_splits_in_series(df):
+            if any(abs((d - kd).days) <= 4 for kd, _ in cands): continue
+            prev_td = float(df[df.index < d.tz_localize("UTC")]["c"].iloc[-1]) if len(df[df.index < d.tz_localize("UTC")]) else None
+            yc = _yahoo_prev_close(symbol, d)
+            if prev_td and yc:
+                r = prev_td / yc
+                if abs(r / ratio - 1) < 0.15: cands.append((d, ratio))
+                # r near 1: genuine move, skip
+            else:                      # Yahoo cannot be asked for that day: trust the strict shape test (exact split ratio, price stays at the new level)
+                cands.append((d, ratio))
         for d, ratio in cands:
             if d <= lo: continue
             d_utc = d.tz_localize("UTC")
@@ -288,6 +300,19 @@ def split_adjust(df, symbol):
     except Exception as e:
         print(f"split adjust skipped for {symbol}: {e!r}")
     return df
+
+def _yahoo_prev_close(symbol, ts):
+    """Yahoo's (split-adjusted) daily close on the last session before ts, or None."""
+    try:
+        d0 = pd.Timestamp(ts).tz_localize(None) if pd.Timestamp(ts).tzinfo else pd.Timestamp(ts)
+        h = yf.download(YF_SYMBOL_MAP.get(symbol.upper(), symbol), start=(d0 - pd.Timedelta(days=8)).strftime("%Y-%m-%d"), end=(d0 + pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
+                        interval="1d", auto_adjust=False, progress=False, threads=False)
+        h = _flatten_yf(h)
+        cc = _find_col(list(h.columns), ["Close"])
+        h = h[h.index.tz_localize(None) < d0] if getattr(h.index, "tz", None) is None else h[h.index.tz_convert(None) < d0]
+        return float(h[cc].iloc[-1]) if len(h) else None
+    except Exception:
+        return None
 
 def interval_note(df):
     try: return f"{len(df)} bars"
