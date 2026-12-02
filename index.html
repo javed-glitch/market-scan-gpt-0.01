@@ -98,6 +98,8 @@
   .ind .lbl{color:var(--text-faint); font-size:9.5px; text-transform:uppercase}
   .ind .val{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:12.5px}
   .ind .sub{color:var(--text-faint); font-size:9px}
+  .ind.srg{background:var(--green-bg); box-shadow:inset 0 0 0 1px var(--green)} .ind.srg .val,.ind.srg .sub{color:var(--green)}
+  .ind.srr{background:var(--red-bg); box-shadow:inset 0 0 0 1px var(--red)} .ind.srr .val,.ind.srr .sub{color:var(--red)}
 
   .bar52{background:var(--surface2); border-radius:7px; padding:7px 10px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--text-dim)}
 
@@ -321,6 +323,16 @@ function priceZone(r){
   return ["Below Capitulation","bad"];
 }
 const PZ_COLORS = {good:["var(--green-bg)","var(--green)"], calm:["var(--blue-bg)","var(--blue)"], warn:["var(--amber-bg)","var(--amber)"], bad:["var(--red-bg)","var(--red)"]};
+function srState(r){
+  // S/R tile colour (owner, 2 Dec 2026): green when price is in the bottom 20% of its support-resistance range or below support, red in the top 20%. Same rule as cycle_bot.py sr_state().
+  if (r.sr_state !== undefined && r.sr_state !== null) return r.sr_state;
+  const s = r.sup, h = r.res, c = r.close;
+  if (!(h > s)) return null;
+  const pos = (c - s) / (h - s) * 100;
+  if (c < s || pos <= 20) return "support";
+  if (pos >= 80) return "resistance";
+  return null;
+}
 function actionNow(r){
   if ((r.cycle_zone||"").startsWith("WATCH")) return ["WATCH (ADD)","var(--blue-bg)","var(--blue)"];
   if (r.tactical_action === "BUY") return ["TACTICAL BUY","var(--red-bg)","var(--red)"];
@@ -406,7 +418,7 @@ function buildTile(r){
       <div class="ind"><div class="lbl">RSI</div><div class="val">${r.rsi}</div></div>
       <div class="ind"><div class="lbl">MACD</div><div class="val">${(r.macd_text||"").includes("Bullish")?"Bullish":"Bearish"}</div><div class="sub">${(r.macd_text||"").includes("rising")?"rising":"falling"}</div></div>
       <div class="ind"><div class="lbl">200MA</div><div class="val">${cs}${Math.round(r.ma200)}</div></div>
-      <div class="ind"><div class="lbl">S/R</div><div class="val">${Math.round(r.sup)}/${Math.round(r.res)}</div></div>
+      ${(() => { const sr = srState(r); return `<div class="ind${sr==="support"?" srg":sr==="resistance"?" srr":""}"><div class="lbl">S/R</div><div class="val">${Math.round(r.sup)}/${Math.round(r.res)}</div>${sr?`<div class="sub">${sr==="support"?"Near support":"Near resistance"}</div>`:""}</div>`; })()}
     </div>
     <div class="bar52">52W: -20% ${r.lvl20} &nbsp; -30% ${r.lvl30} &nbsp; -40% ${r.lvl40}</div>
     <div class="pmap">

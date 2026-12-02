@@ -461,6 +461,19 @@ def buy_speed(pct):
     if p<50: return "Aggressive"
     return "Max"
 
+SR_EDGE_PCT = 20.0   # owner, 2 Dec 2026: S/R tile green in the bottom 20% of its support-resistance range (or below support), red in the top 20%
+
+def sr_state(close, sup, res):
+    """Where the price sits between the card's support (60 x 4H low) and resistance (60 x 4H high). Returns ('support'|'resistance'|None, position 0-100)."""
+    try:
+        if res is None or sup is None or not (res > sup): return None, None
+        pos = (close - sup) / (res - sup) * 100.0
+        if close < sup or pos <= SR_EDGE_PCT: return "support", round(pos, 1)
+        if pos >= 100.0 - SR_EDGE_PCT: return "resistance", round(pos, 1)
+        return None, round(pos, 1)
+    except Exception:
+        return None, None
+
 def price_zone(close, lv):
     """Where the price sits on the card's own psychology price map (owner, 2 Dec 2026: replaces the old 'Near panic' pill). Returns (label, tone). The map's bands come from compute_levels, unchanged."""
     if close >= lv["st_lo"]:   return "In Strong trim zone", "good"
@@ -864,6 +877,8 @@ def analyze_symbol(symbol, vol_mult):
         "tactical_action": ta, "tactical_signal": ts, "tactical_total":   tt,
         "signal_today": cs+ts,
         "near_trigger": levels["dist"] > -15,
+        "sr_state":     sr_state(close, sup, res)[0],
+        "sr_pos":       sr_state(close, sup, res)[1],
         "price_zone":   price_zone(close, levels)[0],
         "price_zone_tone": price_zone(close, levels)[1],
         "already_deployed": deployed,
@@ -980,13 +995,17 @@ def draw_ticker_card(ax, cx, cy, cw, ch, r):
          "Bullish" if "Bullish" in r["macd_text"] else "Bearish",
          "rising"  if "rising"  in r["macd_text"] else "falling"),
         ("200MA", f"{cs}{r['ma200']:.0f}",""),
-        ("S/R",   f"{r['sup']:.0f}/{r['res']:.0f}",""),
+        ("S/R",   f"{r['sup']:.0f}/{r['res']:.0f}", {"support":"Near support","resistance":"Near resistance"}.get(r.get("sr_state") or sr_state(r["close"],r["sup"],r["res"])[0], "")),
     ]):
         ibx = LX + i*(iw4+cw*0.018)
-        rbox(ax,ibx,iy,iw4,ih,r=0.005,fc=INNER2,ec="none",lw=0)
+        _sr = (r.get("sr_state") or sr_state(r["close"],r["sup"],r["res"])[0]) if title == "S/R" else None
+        _ec, _vc = ("none", None)
+        if _sr == "support": _ec, _vc = G_FG, G_FG
+        elif _sr == "resistance": _ec, _vc = R_FG, R_FG
+        rbox(ax,ibx,iy,iw4,ih,r=0.005,fc=(G_BG if _sr=="support" else R_BG if _sr=="resistance" else INNER2),ec=_ec,lw=(1.1 if _sr else 0))
         t(ax,ibx+cw*0.012,iy+ih-ch*0.018,title,sz=6.2,c=T3)
-        t(ax,ibx+cw*0.012,iy+ih-ch*0.050,val,sz=7.8,bold=True)
-        if sub: t(ax,ibx+cw*0.012,iy+ch*0.010,sub,sz=5.8,c=T3)
+        t(ax,ibx+cw*0.012,iy+ih-ch*0.050,val,sz=7.8,bold=True,**({"c":_vc} if _vc else {}))
+        if sub: t(ax,ibx+cw*0.012,iy+ch*0.010,sub,sz=5.8,c=(_vc or T3))
 
     # ── 52W BAR ──────────────────────────────────────────────
     rbox(ax,LX,VP(0.636),IW,ch*0.044,r=0.004,fc=INNER2,ec="none",lw=0)
