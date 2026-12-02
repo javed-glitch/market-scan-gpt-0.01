@@ -309,6 +309,18 @@ function buildCycleSummary(results){
 
 function fmtGBP(n){ return "£"+Math.round(n).toLocaleString(); }
 
+function priceZone(r){
+  // Where the price sits on the card's own psychology price map (owner, 2 Dec 2026: replaces the old "Near panic" pill). Same rule as cycle_bot.py price_zone().
+  const L = r.levels || {}, c = r.close;
+  if (c >= L.st_lo) return ["In Strong trim zone","good"];
+  if (c >= L.ft_lo) return ["In First trim zone","good"];
+  if (c > L.panic_hi) return ["Above Panic zone","calm"];
+  if (c >= L.panic_lo) return ["In Panic zone","warn"];
+  if (c > L.cap_hi) return ["Panic-Capit. gap","warn"];
+  if (c >= L.cap_lo) return ["In Capitulation zone","bad"];
+  return ["Below Capitulation","bad"];
+}
+const PZ_COLORS = {good:["var(--green-bg)","var(--green)"], calm:["var(--blue-bg)","var(--blue)"], warn:["var(--amber-bg)","var(--amber)"], bad:["var(--red-bg)","var(--red)"]};
 function actionNow(r){
   if ((r.cycle_zone||"").startsWith("WATCH")) return ["WATCH (ADD)","var(--blue-bg)","var(--blue)"];
   if (r.tactical_action === "BUY") return ["TACTICAL BUY","var(--red-bg)","var(--red)"];
@@ -327,7 +339,7 @@ function buildTile(r){
   badges += r.above_200ma
     ? `<span class="badge" style="background:var(--green-bg);color:var(--green)">↑ Above 200MA</span>`
     : `<span class="badge" style="background:var(--red-bg);color:var(--red)">↓ Below 200MA</span>`;
-  if (r.near_trigger) badges += `<span class="badge" style="background:var(--amber-bg);color:var(--amber)">⚠ Near panic</span>`;
+  { const [pzTxt, pzTone] = (r.price_zone ? [r.price_zone, r.price_zone_tone || "calm"] : priceZone(r)); const [pzBg, pzFg] = PZ_COLORS[pzTone] || PZ_COLORS.calm; badges += `<span class="badge" style="background:${pzBg};color:${pzFg}">${pzTxt}</span>`; }
 
   const lv = r.levels || {};
   const pmapRows = [

@@ -232,10 +232,48 @@ def fetch_series_yahoo(symbol, interval, outputsize):
         for col in ("o","h","l","c"): df[col] = df[col] / 100.0
     return df.tail(outputsize) if outputsize and len(df)>outputsize else df
 
+_SPLIT_CACHE = {}
+
+def _recent_splits(symbol):
+    """Stock splits Yahoo knows for this symbol (cached per run). Empty on any failure: this is a safety net, never a reason to stop the run."""
+    key = symbol.upper()
+    if key not in _SPLIT_CACHE:
+        try:
+            sp = yf.Ticker(YF_SYMBOL_MAP.get(key, symbol)).splits
+            _SPLIT_CACHE[key] = [(pd.Timestamp(d).tz_localize(None) if pd.Timestamp(d).tzinfo else pd.Timestamp(d), float(r)) for d, r in sp.items() if r and float(r) != 1.0]
+        except Exception:
+            _SPLIT_CACHE[key] = []
+    return _SPLIT_CACHE[key]
+
+def split_adjust(df, symbol):
+    """2 Dec 2026: Twelve Data returned MLI (2-for-1 on 1 Jul 2026) UNADJUSTED, so its 52-week high and 200-day average were double and the stage was wrong. For any split inside the series,
+    prices before the split are divided by the ratio, but ONLY when the series really shows the jump (close before / close after within 35% of the ratio), so data that is already adjusted is left alone."""
+    try:
+        if df is None or df.empty: return df
+        idx = df.index
+        lo = (idx.min().tz_convert(None) if idx.min().tzinfo else idx.min())
+        for d, ratio in _recent_splits(symbol):
+            if d <= lo: continue
+            d_utc = d.tz_localize("UTC")
+            before, after = df[df.index < d_utc], df[df.index >= d_utc]
+            if before.empty or after.empty: continue
+            jump = float(before["c"].iloc[-1]) / float(after["c"].iloc[0])
+            if abs(jump / ratio - 1) < 0.35:
+                df = df.copy()
+                for col in ("o", "h", "l", "c"): df.loc[df.index < d_utc, col] = df.loc[df.index < d_utc, col] / ratio
+                print(f"split-adjusted {symbol}: {ratio:g}-for-1 on {d.date()} ({interval_note(df)})")
+    except Exception as e:
+        print(f"split adjust skipped for {symbol}: {e!r}")
+    return df
+
+def interval_note(df):
+    try: return f"{len(df)} bars"
+    except Exception: return ""
+
 def fetch_series(symbol, interval, outputsize):
     if symbol.upper() in YF_SYMBOL_MAP:
         return fetch_series_yahoo(symbol, interval, outputsize)
-    return fetch_series_twelvedata(symbol, interval, outputsize)
+    return split_adjust(fetch_series_twelvedata(symbol, interval, outputsize), symbol)
 
 def resample_ohlc(df, rule):
     return df.resample(rule).agg(
@@ -422,6 +460,16 @@ def buy_speed(pct):
     if p<30: return "Medium"
     if p<50: return "Aggressive"
     return "Max"
+
+def price_zone(close, lv):
+    """Where the price sits on the card's own psychology price map (owner, 2 Dec 2026: replaces the old 'Near panic' pill). Returns (label, tone). The map's bands come from compute_levels, unchanged."""
+    if close >= lv["st_lo"]:   return "In Strong trim zone", "good"
+    if close >= lv["ft_lo"]:   return "In First trim zone", "good"
+    if close > lv["panic_hi"]: return "Above Panic zone", "calm"
+    if close >= lv["panic_lo"]: return "In Panic zone", "warn"
+    if close > lv["cap_hi"]:   return "Panic-Capit. gap", "warn"
+    if close >= lv["cap_lo"]:  return "In Capitulation zone", "bad"
+    return "Below Capitulation", "bad"
 
 def determine_actions(stage_name, stage_idx, above_200ma, speed, vol_mult):
     ct = int(CAPITAL_PER_TICKER*0.50)
@@ -816,6 +864,8 @@ def analyze_symbol(symbol, vol_mult):
         "tactical_action": ta, "tactical_signal": ts, "tactical_total":   tt,
         "signal_today": cs+ts,
         "near_trigger": levels["dist"] > -15,
+        "price_zone":   price_zone(close, levels)[0],
+        "price_zone_tone": price_zone(close, levels)[1],
         "already_deployed": deployed,
         "available":    max(0, CAPITAL_PER_TICKER-deployed),
         "order_blocks": order_blocks,
@@ -892,8 +942,10 @@ def draw_ticker_card(ax, cx, cy, cw, ch, r):
     tfg = G_FG if r["above_200ma"] else R_FG
     bdg(ax, LX+IW*0.258, VP(0.930),
         ("↑ Above" if r["above_200ma"] else "↓ Below")+" 200MA", tbg, tfg, sz=6.2)
-    if r["near_trigger"]:
-        bdg(ax, LX+IW*0.455, VP(0.930), "⚠ Near panic", A_BG, A_FG, sz=6.2)
+    _pz = r.get("price_zone") or price_zone(r["close"], r["levels"])[0]
+    _pt = r.get("price_zone_tone") or price_zone(r["close"], r["levels"])[1]
+    _pc = {"good": (G_BG, G_FG), "calm": (B_BG, B_FG), "warn": (A_BG, A_FG), "bad": (R_BG, R_FG)}[_pt]
+    bdg(ax, LX+IW*0.455, VP(0.930), _pz, _pc[0], _pc[1], sz=6.2)
 
     # ── ACTION BANNER ────────────────────────────────────────
     an_txt, an_fg, an_bg = action_now(r)
