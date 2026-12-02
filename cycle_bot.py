@@ -1176,8 +1176,9 @@ def json_safe(obj):
         return {k: json_safe(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
         return [json_safe(v) for v in obj]
-    if isinstance(obj, np.floating):
-        return float(obj)
+    if isinstance(obj, (float, np.floating)):  # NaN / Infinity are not valid JSON: the Price Movement page failed to read the whole file when CBRS (listed May 2026, no 200-day average yet) wrote ma200 = NaN (2 Dec 2026)
+        f = float(obj)
+        return f if np.isfinite(f) else None
     if isinstance(obj, np.integer):
         return int(obj)
     if isinstance(obj, np.bool_):
