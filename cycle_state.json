@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-02T12:41:30Z",
+ "asOf": "2026-12-02T14:52:21Z",
  "note": "Schedule only, derived from the market scan. Tracking began 2026-11-20; earlier weeks are not counted.",
  "symbols": {
   "AMAT": {
@@ -12,11 +12,11 @@
    },
    "episodeStart": "2026-11-20",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 825,
    "plannedTactical": 1500,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Anxiety",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -52,7 +52,7 @@
     }
    ],
    "weeksActive": 3,
-   "zone": "ADD"
+   "zone": "HOLD"
   },
   "AMSC": {
    "capCore": 1500,
@@ -64,11 +64,11 @@
    },
    "episodeStart": "2026-12-02",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 150,
    "plannedTactical": 0,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Anxiety",
+   "status": "paused",
    "tranches": [
     {
      "core": 150,
@@ -80,7 +80,7 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "ADD"
+   "zone": "HOLD"
   },
   "AVGO": {
    "capCore": 1500,
@@ -92,11 +92,11 @@
    },
    "episodeStart": "2026-11-20",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 600,
    "plannedTactical": 0,
    "stage": "Disbelief",
-   "status": "due",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -124,7 +124,7 @@
     }
    ],
    "weeksActive": 3,
-   "zone": "ADD"
+   "zone": "WATCH (ADD)"
   },
   "CBRS": {
    "capCore": 1500,
@@ -136,11 +136,11 @@
    },
    "episodeStart": "2026-12-02",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 150,
    "plannedTactical": 0,
    "stage": "Disbelief",
-   "status": "due",
+   "status": "paused",
    "tranches": [
     {
      "core": 150,
@@ -152,7 +152,7 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "ADD"
+   "zone": "WATCH (ADD)"
   },
   "COCO": {
    "capCore": 1500,
@@ -164,11 +164,11 @@
    },
    "episodeStart": "2026-12-02",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 150,
    "plannedTactical": 0,
-   "stage": "Denial",
-   "status": "due",
+   "stage": "Disbelief",
+   "status": "paused",
    "tranches": [
     {
      "core": 150,
@@ -180,7 +180,7 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "ADD"
+   "zone": "WATCH (ADD)"
   },
   "GOOGL": {
    "capCore": 1500,
@@ -192,11 +192,11 @@
    },
    "episodeStart": "2026-11-20",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 600,
    "plannedTactical": 1500,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Anxiety",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -224,7 +224,7 @@
     }
    ],
    "weeksActive": 3,
-   "zone": "ADD"
+   "zone": "HOLD"
   },
   "MRVL": {
    "capCore": 1500,
@@ -236,11 +236,11 @@
    },
    "episodeStart": "2026-11-20",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 788,
    "plannedTactical": 1500,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Anxiety",
+   "status": "paused",
    "tranches": [
     {
      "core": 188,
@@ -276,7 +276,7 @@
     }
    ],
    "weeksActive": 3,
-   "zone": "ADD"
+   "zone": "HOLD"
   },
   "MU": {
    "capCore": 1500,
@@ -288,11 +288,11 @@
    },
    "episodeStart": "2026-11-20",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 825,
    "plannedTactical": 1500,
    "stage": "Disbelief",
-   "status": "due",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -328,7 +328,7 @@
     }
    ],
    "weeksActive": 3,
-   "zone": "ADD"
+   "zone": "WATCH (ADD)"
   },
   "NVDA": {
    "capCore": 1500,
@@ -340,11 +340,11 @@
    },
    "episodeStart": "2026-11-20",
    "lastSeen": "2026-12-02",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 600,
    "plannedTactical": 1500,
-   "stage": "Disbelief",
-   "status": "due",
+   "stage": "Anxiety",
+   "status": "paused",
    "tranches": [
     {
      "core": 225,
@@ -372,7 +372,7 @@
     }
    ],
    "weeksActive": 3,
-   "zone": "ADD"
+   "zone": "HOLD"
   }
  },
  "version": 1,
