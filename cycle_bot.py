@@ -239,11 +239,32 @@ def _recent_splits(symbol):
     key = symbol.upper()
     if key not in _SPLIT_CACHE:
         try:
-            sp = yf.Ticker(YF_SYMBOL_MAP.get(key, symbol)).splits
+            tk = yf.Ticker(YF_SYMBOL_MAP.get(key, symbol))
+            if tk.history(period="5d").empty: raise RuntimeError("Yahoo returned nothing (blocked or down)")   # unreachable: do not trust an empty split list
+            sp = tk.splits
             _SPLIT_CACHE[key] = [(pd.Timestamp(d).tz_localize(None) if pd.Timestamp(d).tzinfo else pd.Timestamp(d), float(r)) for d, r in sp.items() if r and float(r) != 1.0]
         except Exception:
-            _SPLIT_CACHE[key] = []
+            _SPLIT_CACHE[key] = None   # unknown: the caller falls back to spotting the split in the prices themselves
     return _SPLIT_CACHE[key]
+
+def _detect_splits_in_series(df):
+    """Fallback when Yahoo cannot be asked (it often refuses GitHub's servers; this is why the first MLI fix did not take on the live run, 2 Dec 2026). Looks for a one-bar gap that is an exact forward split ratio
+    (2, 3, 4, 5, 10, 20 or 1.5): the close before divided by the next open is within 6% of the ratio, the next close is within 20% of it, and the next few closes stay near the new level."""
+    found = []
+    try:
+        c = df["c"].values.astype(float); o = df["o"].values.astype(float)
+        for i in range(1, len(df)):
+            prev, op, cl = c[i-1], o[i], c[i]
+            if not (prev > 0 and op > 0 and cl > 0): continue
+            for k in (2.0, 3.0, 4.0, 5.0, 10.0, 20.0, 1.5):
+                if abs(prev / op / k - 1) < 0.06 and abs(prev / cl / k - 1) < 0.20:
+                    after = c[i:i+5]
+                    if len(after) >= 3 and abs(float(np.median(after)) / (prev / k) - 1) < 0.25:
+                        ts = df.index[i]; found.append((ts.tz_convert(None) if ts.tzinfo else ts, k))
+                    break
+    except Exception:
+        pass
+    return found
 
 def split_adjust(df, symbol):
     """2 Dec 2026: Twelve Data returned MLI (2-for-1 on 1 Jul 2026) UNADJUSTED, so its 52-week high and 200-day average were double and the stage was wrong. For any split inside the series,
@@ -252,7 +273,9 @@ def split_adjust(df, symbol):
         if df is None or df.empty: return df
         idx = df.index
         lo = (idx.min().tz_convert(None) if idx.min().tzinfo else idx.min())
-        for d, ratio in _recent_splits(symbol):
+        known = _recent_splits(symbol)
+        cands = known if known is not None else _detect_splits_in_series(df)
+        for d, ratio in cands:
             if d <= lo: continue
             d_utc = d.tz_localize("UTC")
             before, after = df[df.index < d_utc], df[df.index >= d_utc]
@@ -1197,8 +1220,10 @@ def build_page(page_results, all_results, vol_sym, vol_val,
     rbox(ax,M,0,UW,FOOTER,r=0.008,fc=CARD,ec=BORDER,lw=0.8)
     t(ax,M+0.012,FOOTER-0.018,"PORTFOLIO SUMMARY",sz=7.5,c=T3,bold=True)
 
-    tc     = sum(r["core_signal"]     for r in all_results)
-    tt2    = sum(r["tactical_signal"] for r in all_results)
+    # 2 Dec 2026 (owner): count only real BUY signals. Before, every symbol's nominal tranche was summed, including HOLD / WAIT names (£150) and WATCH names, so the tile did not match the cards.
+    _core_buys = [r for r in all_results if "BUY" in str(r["core_action"])]
+    tc     = sum(r["core_signal"] for r in _core_buys)
+    tt2    = sum(r["tactical_signal"] for r in all_results if r["tactical_action"] == "BUY")
     cap    = len(all_results)*int(CAPITAL_PER_TICKER)
     trigs  = [r["symbol"] for r in all_results if r["tactical_action"]=="BUY"]
     ov_acts= [r["symbol"] for r in all_results
@@ -1206,7 +1231,7 @@ def build_page(page_results, all_results, vol_sym, vol_val,
               ("PERMITTED","HIGH_CONVICTION","DOUBLE_CONFIRM")]
 
     items = [
-        ("Core signals today",     f"£{int(tc)}",    T1),
+        ("Core signals today",     f"£{int(tc):,} · {len(_core_buys)} names",    T1),
         ("Tactical signals today", f"£{int(tt2)}",   T1),
         ("Total capacity",         f"£{int(cap)}",   T1),
         ("OB overrides active",
