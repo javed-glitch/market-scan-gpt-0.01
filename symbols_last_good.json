@@ -172,7 +172,66 @@
    "group": "Core",
    "sym": "SMGB",
    "yahoo": "SMGB.L"
+  },
+  {
+   "ccy": "$",
+   "feeds": [
+    "cycle",
+    "options",
+    "intraday"
+   ],
+   "group": "Watch",
+   "sym": "CRDO"
+  },
+  {
+   "ccy": "$",
+   "feeds": [
+    "cycle",
+    "options",
+    "intraday"
+   ],
+   "group": "Watch",
+   "sym": "AMSC"
+  },
+  {
+   "ccy": "$",
+   "feeds": [
+    "cycle",
+    "options",
+    "intraday"
+   ],
+   "group": "Watch",
+   "sym": "CBRS"
+  },
+  {
+   "ccy": "$",
+   "feeds": [
+    "cycle",
+    "intraday"
+   ],
+   "group": "Watch",
+   "sym": "PAYS"
+  },
+  {
+   "ccy": "$",
+   "feeds": [
+    "cycle",
+    "options",
+    "intraday"
+   ],
+   "group": "Watch",
+   "sym": "COCO"
+  },
+  {
+   "ccy": "$",
+   "feeds": [
+    "cycle",
+    "options",
+    "intraday"
+   ],
+   "group": "Watch",
+   "sym": "MLI"
   }
  ],
- "updated": "2026-11-23"
+ "updated": "2026-12-02"
 }
