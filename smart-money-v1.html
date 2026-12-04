@@ -74,6 +74,11 @@
   h3{font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); margin:0 0 6px}
   .d{color:var(--green)} .s{color:var(--red)}
   .foot{color:var(--text-faint); font-size:11.5px; line-height:1.55; margin-top:14px}
+  .wl{grid-column:1/-1; flex:0 0 100%; margin-top:10px}
+  .wl>summary{cursor:pointer; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); padding:8px 2px; list-style:revert}
+  .wl>summary span{font-family:'IBM Plex Mono',monospace}
+  .wl>div{margin-top:6px}
+  .wl>.chips{flex-wrap:wrap; overflow-x:visible}
 </style>
 </head>
 <body>
@@ -102,6 +107,21 @@ let DATA = null, SEL = null;
 const ST = {tf:{"1H":true,"2H":true,"4H":true,"1D":true}, abs:true, vwap:true, prof:true};
 
 const $ = s => document.querySelector(s);
+const SYM_URL = "https://javed-glitch.github.io/hco-symbols/symbols.json";
+let GRP = {}, WL_OPEN = true;
+async function loadGroups(){ try{ const j = await (await fetch(SYM_URL + "?" + Date.now())).json(); (j.symbols || []).forEach(s => { GRP[s.sym] = s.group; }); }catch(e){} }
+const BLOCKS = [["Sat sleeve", g => g === "Satellites"], ["Discretionary", g => g === "Swing-eligible" || g === "Watch"]];
+const OPEN = {};
+function putGroups(el, list, htmlFn, cls){
+  const used = new Set(); let out = "";
+  const block = (name, rows) => { if(!rows.length) return; if(!(name in OPEN)) OPEN[name] = true;
+    out += `<details class="wl" data-b="${name}" ${OPEN[name] ? "open" : ""}><summary>${name} <span>(${rows.length})</span></summary><div class="${cls}">${rows.map(htmlFn).join("")}</div></details>`; };
+  BLOCKS.forEach(([name, test]) => { const rows = list.filter(r => test(GRP[r.symbol])); rows.forEach(r => used.add(r.symbol)); block(name, rows); });
+  const rest = list.filter(r => !used.has(r.symbol));
+  block(rest.length === list.length ? "All stocks" : "Other", rest);
+  el.innerHTML = out;
+  el.querySelectorAll("details.wl").forEach(d => d.addEventListener("toggle", () => { OPEN[d.dataset.b] = d.open; }));
+}
 const ccy = c => c === "USD" ? "$" : c === "GBP" ? "£" : (c || "$");
 const fmt = (v, d=2) => v == null ? "–" : Number(v).toFixed(d);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -115,17 +135,19 @@ async function load(){
   }catch(e){ $("#gen").textContent = "could not load data"; return; }
   $("#gen").textContent = "data " + DATA.generated_at;
   const hash = decodeURIComponent(location.hash.replace("#",""));
+  await loadGroups();
   SEL = (DATA.results.find(r => r.symbol === hash) || DATA.results[0] || {}).symbol;
   renderChips(); renderMain();
 }
 
 function renderChips(){
-  $("#chips").innerHTML = DATA.results.map(r =>
+  const chipHtml = r =>
     `<div class="chip ${r.symbol===SEL?"sel":""}" data-s="${r.symbol}">
        <div class="s">${r.symbol}</div>
        <div class="p">${ccy(r.ccy)}${fmt(r.last)}</div>
        <span class="tag v-${r.verdict}">${r.verdict}</span>
-     </div>`).join("");
+     </div>`;
+  putGroups($("#chips"), DATA.results, chipHtml, "chips");
   document.querySelectorAll(".chip").forEach(c => c.onclick = () => { SEL = c.dataset.s; history.replaceState(null,"","#"+SEL); renderChips(); renderMain(); });
 }
 

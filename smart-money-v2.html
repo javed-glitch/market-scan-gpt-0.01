@@ -109,6 +109,11 @@
   .lr .tx{min-width:0; color:var(--text-dim)}
   .leanline{margin-top:6px; padding-top:6px; border-top:1px solid var(--border); font-size:13.5px}
   .l-UP{color:var(--green)} .l-DOWN{color:var(--red)} .l-MIXED{color:var(--amber)} .l-EVENT{color:var(--amber)}
+  .wl{grid-column:1/-1; flex:0 0 100%; margin-top:10px}
+  .wl>summary{cursor:pointer; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); padding:8px 2px; list-style:revert}
+  .wl>summary span{font-family:'IBM Plex Mono',monospace}
+  .wl>div{margin-top:6px}
+  .wl>.chips{flex-wrap:wrap; overflow-x:visible}
 </style>
 </head>
 <body>
@@ -154,6 +159,21 @@ const LEAN = {UP:"Leaning up", MIXED:"Mixed", DOWN:"Leaning down", EVENT:"Result
 const FLOW = {IN:"Money going IN", SOME:"Some buying", QUIET:"Quiet", NONE:"No sign of buyers", OUT:"Money going OUT"};
 
 const $ = s => document.querySelector(s);
+const SYM_URL = "https://javed-glitch.github.io/hco-symbols/symbols.json";
+let GRP = {}, WL_OPEN = true;
+async function loadGroups(){ try{ const j = await (await fetch(SYM_URL + "?" + Date.now())).json(); (j.symbols || []).forEach(s => { GRP[s.sym] = s.group; }); }catch(e){} }
+const BLOCKS = [["Sat sleeve", g => g === "Satellites"], ["Discretionary", g => g === "Swing-eligible" || g === "Watch"]];
+const OPEN = {};
+function putGroups(el, list, htmlFn, cls){
+  const used = new Set(); let out = "";
+  const block = (name, rows) => { if(!rows.length) return; if(!(name in OPEN)) OPEN[name] = true;
+    out += `<details class="wl" data-b="${name}" ${OPEN[name] ? "open" : ""}><summary>${name} <span>(${rows.length})</span></summary><div class="${cls}">${rows.map(htmlFn).join("")}</div></details>`; };
+  BLOCKS.forEach(([name, test]) => { const rows = list.filter(r => test(GRP[r.symbol])); rows.forEach(r => used.add(r.symbol)); block(name, rows); });
+  const rest = list.filter(r => !used.has(r.symbol));
+  block(rest.length === list.length ? "All stocks" : "Other", rest);
+  el.innerHTML = out;
+  el.querySelectorAll("details.wl").forEach(d => d.addEventListener("toggle", () => { OPEN[d.dataset.b] = d.open; }));
+}
 const ccy = c => { c = (c || "").trim(); return /^USD|^\$/.test(c) ? "$" : /^GBP|^£/.test(c) ? "£" : (c || "$"); };
 const fmt = (v, d=2) => v == null ? "–" : Number(v).toFixed(d);
 const px = (v, cs) => cs + (v >= 100 ? Math.round(v) : fmt(v, 2));
@@ -170,19 +190,21 @@ async function load(){
   catch(e){ $("#gen").textContent = "could not load data"; return; }
   $("#gen").textContent = "updated " + DATA.generated_at;
   const hash = decodeURIComponent(location.hash.replace("#",""));
+  await loadGroups();
   SEL = (DATA.results.find(r => r.symbol === hash) || DATA.results[0] || {}).symbol;
   renderCards(); renderMain();
 }
 
 function renderCards(){
-  $("#cards").innerHTML = DATA.results.map(r => {
+  const cardHtml = r => {
     const cs = ccy(r.ccy), b = best(r.zones.buy), s = best(r.zones.sell);
     return `<div class="card ${r.symbol===SEL?"sel":""}" data-s="${r.symbol}">
       <div class="top"><div><span class="sym">${r.symbol}</span> <span class="px">${cs}${fmt(r.last)}</span></div><span class="chip f-${r.flow}">${FLOW[r.flow]}</span></div>
       <div class="line"><span class="k">Buy zone</span><span class="v buy">${b ? rng(b, cs) + ' <span class="dots">' + dots(b) + '</span>' : "–"}</span></div>
       <div class="line"><span class="k">Sell zone</span><span class="v sell">${s ? rng(s, cs) + ' <span class="dots">' + dots(s) + '</span>' : "–"}</span></div>
       ${r.lead ? `<div class="line"><span class="k">Lean <span class="newtag">NEW</span></span><span class="v l-${r.lead.lean}">${LEAN[r.lead.lean]}${r.lead.earnings && r.lead.earnings.days <= 14 ? " · results " + (r.lead.earnings.days === 0 ? "today" : "in " + r.lead.earnings.days + "d") : ""}</span></div>` : ""}
-    </div>`; }).join("");
+    </div>`; };
+  putGroups($("#cards"), DATA.results, cardHtml, "cards");
   document.querySelectorAll(".card").forEach(c => c.onclick = () => {
     SEL = c.dataset.s; history.replaceState(null, "", "#" + SEL); renderCards(); renderMain();
     $("#main").scrollIntoView({behavior:"smooth", block:"start"}); });
