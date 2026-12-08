@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-07T15:37:13Z",
+ "asOf": "2026-12-08T00:45:26Z",
  "note": "Schedule only, derived from the market scan. Tracking began 2026-11-20; earlier weeks are not counted.",
  "symbols": {
   "NVDA": {
@@ -11,7 +11,7 @@
     "total": 1438
    },
    "episodeStart": "2026-12-07",
-   "lastSeen": "2026-12-07",
+   "lastSeen": "2026-12-08",
    "outRuns": 0,
    "plannedCore": 188,
    "plannedTactical": 1250,
