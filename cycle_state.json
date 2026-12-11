@@ -1,7 +1,64 @@
 {
- "asOf": "2026-12-10T01:44:10Z",
+ "asOf": "2026-12-11T04:39:50Z",
  "note": "Schedule only, derived from the market scan. Tracking began 2026-11-20; earlier weeks are not counted.",
- "symbols": {},
+ "symbols": {
+  "CRDO": {
+   "capCore": 1500,
+   "capTactical": 1500,
+   "dueThisWeek": {
+    "core": 188,
+    "tactical": 1250,
+    "total": 1438
+   },
+   "episodeStart": "2026-12-11",
+   "lastSeen": "2026-12-11",
+   "outRuns": 0,
+   "plannedCore": 188,
+   "plannedTactical": 1250,
+   "stage": "Anger",
+   "status": "due",
+   "tranches": [
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 1250,
+     "tactical": 1250,
+     "week": "2026-W50",
+     "zone": "DOUBLE DOWN"
+    }
+   ],
+   "weeksActive": 1,
+   "zone": "DOUBLE DOWN"
+  },
+  "NVDA": {
+   "capCore": 1500,
+   "capTactical": 1500,
+   "dueThisWeek": {
+    "core": 188,
+    "tactical": 1250,
+    "total": 1438
+   },
+   "episodeStart": "2026-12-11",
+   "lastSeen": "2026-12-11",
+   "outRuns": 0,
+   "plannedCore": 188,
+   "plannedTactical": 1250,
+   "stage": "Anger",
+   "status": "due",
+   "tranches": [
+    {
+     "core": 188,
+     "plannedCore": 188,
+     "plannedTactical": 1250,
+     "tactical": 1250,
+     "week": "2026-W50",
+     "zone": "DOUBLE DOWN"
+    }
+   ],
+   "weeksActive": 1,
+   "zone": "DOUBLE DOWN"
+  }
+ },
  "version": 1,
  "week": "2026-W50",
  "weekStart": "2026-12-07"
