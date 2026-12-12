@@ -1,8 +1,8 @@
 {
- "asOf": "2026-12-11T15:37:16Z",
+ "asOf": "2026-12-12T04:30:18Z",
  "note": "Schedule only, derived from the market scan. Tracking began 2026-11-20; earlier weeks are not counted.",
  "symbols": {
-  "CRDO": {
+  "GOOGL": {
    "capCore": 1500,
    "capTactical": 1500,
    "dueThisWeek": {
@@ -15,7 +15,7 @@
    "outRuns": 1,
    "plannedCore": 188,
    "plannedTactical": 1250,
-   "stage": "Denial",
+   "stage": "Panic",
    "status": "paused",
    "tranches": [
     {
@@ -30,34 +30,6 @@
    "weeksActive": 1,
    "zone": "WATCH (ADD)"
   },
-  "GOOGL": {
-   "capCore": 1500,
-   "capTactical": 1500,
-   "dueThisWeek": {
-    "core": 188,
-    "tactical": 1250,
-    "total": 1438
-   },
-   "episodeStart": "2026-12-11",
-   "lastSeen": "2026-12-11",
-   "outRuns": 0,
-   "plannedCore": 188,
-   "plannedTactical": 1250,
-   "stage": "Anger",
-   "status": "due",
-   "tranches": [
-    {
-     "core": 188,
-     "plannedCore": 188,
-     "plannedTactical": 1250,
-     "tactical": 1250,
-     "week": "2026-W50",
-     "zone": "DOUBLE DOWN"
-    }
-   ],
-   "weeksActive": 1,
-   "zone": "DOUBLE DOWN"
-  },
   "ISUS": {
    "capCore": 1500,
    "capTactical": 1500,
@@ -68,11 +40,11 @@
    },
    "episodeStart": "2026-12-11",
    "lastSeen": "2026-12-11",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 188,
    "plannedTactical": 375,
-   "stage": "Capitulation",
-   "status": "due",
+   "stage": "Anxiety",
+   "status": "paused",
    "tranches": [
     {
      "core": 188,
@@ -84,7 +56,7 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "DOUBLE DOWN"
+   "zone": "HOLD"
   },
   "ISWD": {
    "capCore": 1500,
@@ -96,11 +68,11 @@
    },
    "episodeStart": "2026-12-11",
    "lastSeen": "2026-12-11",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 188,
    "plannedTactical": 375,
-   "stage": "Capitulation",
-   "status": "due",
+   "stage": "Denial",
+   "status": "paused",
    "tranches": [
     {
      "core": 188,
@@ -112,7 +84,7 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "DOUBLE DOWN"
+   "zone": "WATCH (ADD)"
   },
   "NVDA": {
    "capCore": 1500,
@@ -124,11 +96,11 @@
    },
    "episodeStart": "2026-12-11",
    "lastSeen": "2026-12-11",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 188,
    "plannedTactical": 1250,
-   "stage": "Anger",
-   "status": "due",
+   "stage": "Panic",
+   "status": "paused",
    "tranches": [
     {
      "core": 188,
@@ -140,7 +112,7 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "DOUBLE DOWN"
+   "zone": "WATCH (ADD)"
   },
   "VUSA": {
    "capCore": 1500,
@@ -152,11 +124,11 @@
    },
    "episodeStart": "2026-12-11",
    "lastSeen": "2026-12-11",
-   "outRuns": 0,
+   "outRuns": 1,
    "plannedCore": 188,
    "plannedTactical": 375,
-   "stage": "Anger",
-   "status": "due",
+   "stage": "Hope",
+   "status": "paused",
    "tranches": [
     {
      "core": 188,
@@ -168,7 +140,7 @@
     }
    ],
    "weeksActive": 1,
-   "zone": "DOUBLE DOWN"
+   "zone": "HOLD"
   }
  },
  "version": 1,
