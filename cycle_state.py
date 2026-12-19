@@ -208,7 +208,7 @@ def flight_one(sym, h, classify, scale=1.0, etf=False):
     # low, the dips of 15% (stocks) / 8% (ETFs) or more from the running high before the next peak. The big fall after the peak is
     # NOT a pit stop. Position = where the dip bottomed, as a % of that round. Pooled across rounds into the usual 1 to 3 stop points.
     th = 0.08 if etf else 0.15
-    allpos, depths, per_round = [], [], []
+    allpos, depths, per_round = [], [], []     # allpos = height up the climb (0 = the round's low, 1 = its next peak), by price
     for i in range(len(peaks) - 1):
         a_, b_ = peaks[i], peaks[i + 1]
         seg = c[a_:b_ + 1]
@@ -216,14 +216,16 @@ def flight_one(sym, h, classify, scale=1.0, etf=False):
         hi_, tr, cnt = float(seg[lo_]), None, 0
         for j in range(lo_ + 1, len(seg)):
             if seg[j] >= hi_:
-                if tr is not None and (hi_ - seg[tr]) / hi_ >= th:
-                    allpos.append(tr / (b_ - a_)); depths.append((hi_ - seg[tr]) / hi_); cnt += 1
+                if tr is not None and (hi_ - seg[tr]) / hi_ >= th and seg[-1] > seg[lo_]:
+                    allpos.append(min(1.0, max(0.0, (seg[tr] - seg[lo_]) / (seg[-1] - seg[lo_])))); depths.append((hi_ - seg[tr]) / hi_); cnt += 1
                 hi_, tr = float(seg[j]), None
             elif tr is None or seg[j] < seg[tr]:
                 tr = j
-        if tr is not None and (hi_ - seg[tr]) / hi_ >= th:
-            allpos.append(tr / (b_ - a_)); depths.append((hi_ - seg[tr]) / hi_); cnt += 1
+        if tr is not None and (hi_ - seg[tr]) / hi_ >= th and seg[-1] > seg[lo_]:
+            allpos.append(min(1.0, max(0.0, (seg[tr] - seg[lo_]) / (seg[-1] - seg[lo_])))); depths.append((hi_ - seg[tr]) / hi_); cnt += 1
         per_round.append(cnt)
+    keep = [(x, d) for x, d in zip(allpos, depths) if x >= 0.05]      # a dip back to the round's low is a retest of the bottom, not a pit stop
+    allpos, depths = [x for x, _ in keep], [d for _, d in keep]
     stops = None
     if len(allpos) >= 4 and len(allpos) / len(rl) >= 0.5:      # needs a stop in at least every other round, else it is not a pattern
         k = max(1, min(3, int(round(float(np.median(per_round)))) or 1))
@@ -238,6 +240,8 @@ def flight_one(sym, h, classify, scale=1.0, etf=False):
     in_top = (n - 1 - pk) <= 21 and float(c[-1]) >= 0.95 * float(c[pk])
     lo = pk + int(np.argmin(c[pk:]))
     low_seen = (col[-1][2] == "F") or ((c[-1] / c[lo] - 1) > 0.25 and lo < n - 5)
+    earlier = [x for x in peaks if x < pk]
+    base_i = (earlier[-1] + int(np.argmin(c[earlier[-1]:pk + 1]))) if (in_top and earlier) else lo      # at a summit the bottom shown is the last round's low
     d_pk = h.index[pk].to_pydatetime()
     nxt = d_pk + dt.timedelta(days=med * 30.4)
     rounds = len(rl)
@@ -248,6 +252,8 @@ def flight_one(sym, h, classify, scale=1.0, etf=False):
         "now_px": round(float(c[-1]) * scale, 2), "below_peak_pct": round((float(c[-1]) / float(c[pk]) - 1) * 100, 1),
         "months_since_peak": round(el, 1), "through_pct": round(el / med * 100),
         "in_top": bool(in_top),
+        "base": {"date": h.index[base_i].strftime("%Y-%m-%d"), "px": round(float(c[base_i]) * scale, 2)},      # lowest close since the peak, so far
+        "climb_pct": (100 if in_top or c[pk] <= c[base_i] else round(max(0.0, min(1.0, (float(c[-1]) - float(c[base_i])) / (float(c[pk]) - float(c[base_i])))) * 100)),
         "low": ({"date": h.index[lo].strftime("%Y-%m-%d"), "px": round(float(c[lo]) * scale, 2)} if (low_seen and not in_top) else None),
         "next_peak": nxt.strftime("%Y-%m"),
         "round_range_months": [round(min(rl) / 21.0, 1), round(max(rl) / 21.0, 1)],

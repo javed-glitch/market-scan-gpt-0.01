@@ -1,12 +1,17 @@
 {
- "asOf": "2026-12-19T00:17:15Z",
+ "asOf": "2026-12-19T00:24:30Z",
  "flight": {
-  "asOf": "2026-12-19T00:17:21Z",
+  "asOf": "2026-12-19T00:24:36Z",
   "method": "peak to peak, daily bars, dashboard stage rules; experimental, validation pending",
   "symbols": {
    "AMAT": {
+    "base": {
+     "date": "2026-12-15",
+     "px": 290.13
+    },
     "below_peak_pct": -54.6,
     "ccy": "$",
+    "climb_pct": 9,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -27,12 +32,12 @@
     "rounds": 20,
     "stops": {
      "at": [
-      50,
-      82
+      19,
+      43
      ],
      "depth": 19,
-     "n": 39,
-     "per_round": 1.9
+     "n": 31,
+     "per_round": 1.6
     },
     "through_pct": 24,
     "typical_months": 23.9,
@@ -40,8 +45,13 @@
     "usual_low_pct": 37
    },
    "AMD": {
+    "base": {
+     "date": "2026-11-05",
+     "px": 404.4
+    },
     "below_peak_pct": -21.0,
     "ccy": "$",
+    "climb_pct": 44,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -62,11 +72,11 @@
     "rounds": 22,
     "stops": {
      "at": [
-      78
+      29
      ],
      "depth": 23,
-     "n": 43,
-     "per_round": 2.0
+     "n": 32,
+     "per_round": 1.5
     },
     "through_pct": 12,
     "typical_months": 20.1,
@@ -74,8 +84,13 @@
     "usual_low_pct": 45
    },
    "AMSC": {
+    "base": {
+     "date": "2026-11-20",
+     "px": 19.28
+    },
     "below_peak_pct": -60.1,
     "ccy": "$",
+    "climb_pct": 15,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -96,12 +111,12 @@
     "rounds": 16,
     "stops": {
      "at": [
-      63,
-      91
+      11,
+      41
      ],
      "depth": 22,
-     "n": 45,
-     "per_round": 2.8
+     "n": 38,
+     "per_round": 2.4
     },
     "through_pct": 65,
     "typical_months": 21.7,
@@ -114,8 +129,13 @@
     "rounds": 0
    },
    "AVGO": {
+    "base": {
+     "date": "2026-11-05",
+     "px": 291.53
+    },
     "below_peak_pct": -18.8,
     "ccy": "$",
+    "climb_pct": 52,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -141,8 +161,13 @@
     "usual_low_pct": 20
    },
    "BE": {
+    "base": {
+     "date": "2026-11-20",
+     "px": 142.39
+    },
     "below_peak_pct": -38.5,
     "ccy": "$",
+    "climb_pct": 35,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -163,11 +188,11 @@
     "rounds": 3,
     "stops": {
      "at": [
-      74
+      27
      ],
-     "depth": 20,
-     "n": 9,
-     "per_round": 3.0
+     "depth": 21,
+     "n": 8,
+     "per_round": 2.7
     },
     "through_pct": 36,
     "typical_months": 16.8,
@@ -180,8 +205,13 @@
     "rounds": 0
    },
    "COCO": {
+    "base": {
+     "date": "2026-10-07",
+     "px": 50.65
+    },
     "below_peak_pct": -25.0,
     "ccy": "$",
+    "climb_pct": 37,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -202,8 +232,8 @@
     "rounds": 2,
     "stops": {
      "at": [
-      55,
-      77
+      17,
+      36
      ],
      "depth": 21,
      "n": 4,
@@ -215,8 +245,13 @@
     "usual_low_pct": 19
    },
    "CRDO": {
+    "base": {
+     "date": "2026-12-14",
+     "px": 83.7
+    },
     "below_peak_pct": -66.1,
     "ccy": "$",
+    "climb_pct": 9,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -237,13 +272,13 @@
     "rounds": 3,
     "stops": {
      "at": [
-      49,
-      79,
-      88
+      15,
+      32,
+      57
      ],
-     "depth": 26,
-     "n": 10,
-     "per_round": 3.3
+     "depth": 27,
+     "n": 9,
+     "per_round": 3.0
     },
     "through_pct": 58,
     "typical_months": 10.4,
@@ -251,8 +286,13 @@
     "usual_low_pct": 23
    },
    "EQQQ": {
+    "base": {
+     "date": "2026-11-25",
+     "px": 468.94
+    },
     "below_peak_pct": -9.7,
     "ccy": "\u00a3",
+    "climb_pct": 48,
     "conf": "fair",
     "in_top": false,
     "low": null,
@@ -270,13 +310,13 @@
     "rounds": 5,
     "stops": {
      "at": [
-      28,
-      55,
-      91
+      11,
+      25,
+      52
      ],
      "depth": 11,
-     "n": 25,
-     "per_round": 5.0
+     "n": 19,
+     "per_round": 3.8
     },
     "through_pct": 16,
     "typical_months": 15.3,
@@ -284,8 +324,13 @@
     "usual_low_pct": 17
    },
    "GOOGL": {
+    "base": {
+     "date": "2026-12-15",
+     "px": 262.57
+    },
     "below_peak_pct": -29.8,
     "ccy": "$",
+    "climb_pct": 14,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -306,13 +351,13 @@
     "rounds": 2,
     "stops": {
      "at": [
-      22,
-      57,
-      85
+      11,
+      30,
+      36
      ],
      "depth": 20,
-     "n": 16,
-     "per_round": 8.0
+     "n": 11,
+     "per_round": 5.5
     },
     "through_pct": 7,
     "typical_months": 110.9,
@@ -320,8 +365,13 @@
     "usual_low_pct": 14
    },
    "ISUS": {
+    "base": {
+     "date": "2026-11-25",
+     "px": 70.15
+    },
     "below_peak_pct": -9.6,
     "ccy": "\u00a3",
+    "climb_pct": 42,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -347,8 +397,13 @@
     "usual_low_pct": 30
    },
    "ISWD": {
+    "base": {
+     "date": "2026-11-25",
+     "px": 46.0
+    },
     "below_peak_pct": -9.0,
     "ccy": "\u00a3",
+    "climb_pct": 39,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -374,8 +429,13 @@
     "usual_low_pct": 26
    },
    "MLI": {
+    "base": {
+     "date": "2026-11-20",
+     "px": 49.85
+    },
     "below_peak_pct": -25.8,
     "ccy": "$",
+    "climb_pct": 12,
     "conf": "solid",
     "in_top": false,
     "low": null,
@@ -393,12 +453,12 @@
     "rounds": 10,
     "stops": {
      "at": [
-      33,
-      73
+      15,
+      41
      ],
-     "depth": 18,
-     "n": 25,
-     "per_round": 2.5
+     "depth": 19,
+     "n": 22,
+     "per_round": 2.2
     },
     "through_pct": 32,
     "typical_months": 23.1,
@@ -406,8 +466,13 @@
     "usual_low_pct": 39
    },
    "MRVL": {
+    "base": {
+     "date": "2026-11-20",
+     "px": 122.28
+    },
     "below_peak_pct": -44.6,
     "ccy": "$",
+    "climb_pct": 27,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -428,12 +493,12 @@
     "rounds": 10,
     "stops": {
      "at": [
-      45,
-      79
+      10,
+      40
      ],
-     "depth": 20,
-     "n": 26,
-     "per_round": 2.6
+     "depth": 18,
+     "n": 21,
+     "per_round": 2.1
     },
     "through_pct": 23,
     "typical_months": 27.9,
@@ -441,8 +506,13 @@
     "usual_low_pct": 37
    },
    "MU": {
+    "base": {
+     "date": "2026-11-20",
+     "px": 594.51
+    },
     "below_peak_pct": -33.6,
     "ccy": "$",
+    "climb_pct": 34,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -463,12 +533,12 @@
     "rounds": 20,
     "stops": {
      "at": [
-      51,
-      83
+      13,
+      51
      ],
      "depth": 21,
-     "n": 60,
-     "per_round": 3.0
+     "n": 47,
+     "per_round": 2.4
     },
     "through_pct": 26,
     "typical_months": 22.6,
@@ -476,8 +546,13 @@
     "usual_low_pct": 39
    },
    "NVDA": {
+    "base": {
+     "date": "2026-12-15",
+     "px": 119.22
+    },
     "below_peak_pct": -41.0,
     "ccy": "$",
+    "climb_pct": 18,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -498,13 +573,13 @@
     "rounds": 11,
     "stops": {
      "at": [
-      46,
-      63,
-      83
+      15,
+      28,
+      51
      ],
-     "depth": 22,
-     "n": 32,
-     "per_round": 2.9
+     "depth": 24,
+     "n": 24,
+     "per_round": 2.2
     },
     "through_pct": 10,
     "typical_months": 25.0,
@@ -512,8 +587,13 @@
     "usual_low_pct": 28
    },
    "PAYS": {
+    "base": {
+     "date": "2026-11-11",
+     "px": 9.48
+    },
     "below_peak_pct": -4.4,
     "ccy": "$",
+    "climb_pct": 89,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -534,13 +614,13 @@
     "rounds": 8,
     "stops": {
      "at": [
-      48,
-      79,
-      93
+      12,
+      31,
+      59
      ],
      "depth": 23,
-     "n": 33,
-     "per_round": 4.1
+     "n": 23,
+     "per_round": 2.9
     },
     "through_pct": 9,
     "typical_months": 21.2,
@@ -548,8 +628,13 @@
     "usual_low_pct": 49
    },
    "PLTR": {
+    "base": {
+     "date": "2026-11-20",
+     "px": 143.49
+    },
     "below_peak_pct": 0.0,
     "ccy": "$",
+    "climb_pct": 100,
     "conf": "low",
     "in_top": true,
     "low": null,
@@ -572,8 +657,13 @@
     "usual_low_pct": 65
    },
    "SMGB": {
+    "base": {
+     "date": "2026-11-25",
+     "px": 55.51
+    },
     "below_peak_pct": -26.9,
     "ccy": "\u00a3",
+    "climb_pct": 34,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -594,13 +684,13 @@
     "rounds": 2,
     "stops": {
      "at": [
-      48,
-      72,
-      93
+      24,
+      31,
+      66
      ],
-     "depth": 12,
-     "n": 7,
-     "per_round": 3.5
+     "depth": 11,
+     "n": 6,
+     "per_round": 3.0
     },
     "through_pct": 24,
     "typical_months": 25.3,
@@ -608,8 +698,13 @@
     "usual_low_pct": 32
    },
    "TSLA": {
+    "base": {
+     "date": "2026-07-29",
+     "px": 298.32
+    },
     "below_peak_pct": -19.7,
     "ccy": "$",
+    "climb_pct": 50,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -630,11 +725,11 @@
     "rounds": 12,
     "stops": {
      "at": [
-      59
+      32
      ],
-     "depth": 21,
-     "n": 18,
-     "per_round": 1.5
+     "depth": 22,
+     "n": 13,
+     "per_round": 1.1
     },
     "through_pct": 104,
     "typical_months": 11.5,
@@ -642,8 +737,13 @@
     "usual_low_pct": 45
    },
    "VUSA": {
+    "base": {
+     "date": "2026-11-25",
+     "px": 101.55
+    },
     "below_peak_pct": -5.2,
     "ccy": "\u00a3",
+    "climb_pct": 44,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -669,8 +769,13 @@
     "usual_low_pct": 30
    },
    "ZETA": {
+    "base": {
+     "date": "2026-03-27",
+     "px": 14.55
+    },
     "below_peak_pct": 0.0,
     "ccy": "$",
+    "climb_pct": 100,
     "conf": "low",
     "in_top": true,
     "low": null,
@@ -688,8 +793,8 @@
     "rounds": 2,
     "stops": {
      "at": [
-      50,
-      89
+      14,
+      39
      ],
      "depth": 22,
      "n": 5,
