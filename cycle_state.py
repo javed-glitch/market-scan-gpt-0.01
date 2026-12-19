@@ -115,7 +115,7 @@ def step(prev, results, now_utc):
 # ---------------------------------------------------------------------------------------------------------------------
 TOP_STAGES = {"Thrill", "Euphoria"}
 FEAR_STAGES = {"Capitulation", "Anger", "Depression"}      # strict: a real fear phase, not just Panic
-GAP_DAYS = 40            # same-type phases closer than this many trading days are one phase
+MIN_RUN_DAYS = 1        # no noise filter: tested 1/2/3/5 on 19 Dec 2026, any filter collapsed thin names (BE 17 to 64 months, EQQQ 15 to 100) so 1 is the steadiest
 FLIGHT_BUDGET_S = 420    # never hold up the daily job
 
 
@@ -162,41 +162,80 @@ def _stage_series(h, sym, classify):
     return out
 
 
-def _episodes(stages, wanted):
-    eps = []
-    for i, s in enumerate(stages):
-        if s in wanted:
-            if eps and i - eps[-1][1] <= GAP_DAYS:
-                eps[-1][1] = i
-            else:
-                eps.append([i, i])
-    return eps
+def _phases(stages):
+    """Alternating top (T) and fear (F) phases as (start, end, kind). A run needs MIN_RUN_DAYS stage days or it is dropped as noise;
+    neighbours of the same kind then merge. (19 Dec 2026 rebuild: no gap merging, so phases can no longer overlap.)"""
+    runs = []
+    for i, s_ in enumerate(stages):
+        k = "T" if s_ in TOP_STAGES else ("F" if s_ in FEAR_STAGES else None)
+        if not k:
+            continue
+        if runs and runs[-1][2] == k:
+            runs[-1][1] = i
+            runs[-1][3] += 1
+        else:
+            runs.append([i, i, k, 1])
+    runs = [r for r in runs if r[3] >= MIN_RUN_DAYS]
+    col = []
+    for a, b, k, _ in runs:
+        if col and col[-1][2] == k:
+            col[-1] = (col[-1][0], b, k)
+        else:
+            col.append((a, b, k))
+    return col
 
 
-def flight_one(sym, h, classify, scale=1.0):
+def flight_one(sym, h, classify, scale=1.0, etf=False):
     """One symbol: typical peak-to-peak round and today's place on it. Returns a dict, or {"rounds": 0, ...} if history is too short."""
     import numpy as np
     st = _stage_series(h, sym, classify)
     c = h["Close"].values
     n = len(c)
-    seq = sorted([(a, b, "T") for a, b in _episodes(st, TOP_STAGES)] + [(a, b, "F") for a, b in _episodes(st, FEAR_STAGES)])
-    col = []
-    for e in seq:
-        if col and col[-1][2] == e[2]:
-            col[-1] = (col[-1][0], e[1], e[2])
-        else:
-            col.append(e)
-    peaks = [a + int(np.argmax(c[a:b + 1])) for a, b, k in col if k == "T"]
+    col = _phases(st)
+    # peak = highest close from the start of a top phase to the start of the next fear phase (or the end of the data)
+    peaks = []
+    for i, (a, b, k) in enumerate(col):
+        if k == "T":
+            stop = col[i + 1][0] if (i + 1 < len(col) and col[i + 1][2] == "F") else n - 1
+            peaks.append(a + int(np.argmax(c[a:stop + 1])))
     if len(peaks) < 2:
         return {"rounds": 0, "note": "not enough history for a full round yet"}
     rl = [peaks[i + 1] - peaks[i] for i in range(len(peaks) - 1)]
     lowfr = [int(np.argmin(c[peaks[i]:peaks[i + 1] + 1])) / rl[i] for i in range(len(rl))]
     med = float(np.median(rl)) / 21.0                    # months (21 trading days)
     lowpos = float(np.median(lowfr))
+    # PIT STOPS (19 Dec 2026, owner: corrections as stops along the same journey, not a second line): in each completed round, after its
+    # low, the dips of 15% (stocks) / 8% (ETFs) or more from the running high before the next peak. The big fall after the peak is
+    # NOT a pit stop. Position = where the dip bottomed, as a % of that round. Pooled across rounds into the usual 1 to 3 stop points.
+    th = 0.08 if etf else 0.15
+    allpos, depths, per_round = [], [], []
+    for i in range(len(peaks) - 1):
+        a_, b_ = peaks[i], peaks[i + 1]
+        seg = c[a_:b_ + 1]
+        lo_ = int(np.argmin(seg))
+        hi_, tr, cnt = float(seg[lo_]), None, 0
+        for j in range(lo_ + 1, len(seg)):
+            if seg[j] >= hi_:
+                if tr is not None and (hi_ - seg[tr]) / hi_ >= th:
+                    allpos.append(tr / (b_ - a_)); depths.append((hi_ - seg[tr]) / hi_); cnt += 1
+                hi_, tr = float(seg[j]), None
+            elif tr is None or seg[j] < seg[tr]:
+                tr = j
+        if tr is not None and (hi_ - seg[tr]) / hi_ >= th:
+            allpos.append(tr / (b_ - a_)); depths.append((hi_ - seg[tr]) / hi_); cnt += 1
+        per_round.append(cnt)
+    stops = None
+    if len(allpos) >= 4 and len(allpos) / len(rl) >= 0.5:      # needs a stop in at least every other round, else it is not a pattern
+        k = max(1, min(3, int(round(float(np.median(per_round)))) or 1))
+        stops = {"at": [round(float(np.quantile(allpos, (j + 0.5) / k)) * 100) for j in range(k)],
+                 "depth": round(float(np.median(depths)) * 100), "per_round": round(len(allpos) / len(rl), 1), "n": len(allpos)}
     pk = peaks[-1]
+    if col[-1][2] == "F":                 # price recovered past the last peak after a fear phase without a fresh top-stage day: that high is the peak
+        cand = col[-1][1] + int(np.argmax(c[col[-1][1]:]))
+        if c[cand] > c[pk]:
+            pk = cand
     el = (n - 1 - pk) / 21.0
-    lastT = [e for e in col if e[2] == "T"][-1]
-    in_top = col[-1][2] == "T" and (n - 1 - lastT[1]) <= 20
+    in_top = (n - 1 - pk) <= 21 and float(c[-1]) >= 0.95 * float(c[pk])
     lo = pk + int(np.argmin(c[pk:]))
     low_seen = (col[-1][2] == "F") or ((c[-1] / c[lo] - 1) > 0.25 and lo < n - 5)
     d_pk = h.index[pk].to_pydatetime()
@@ -212,6 +251,7 @@ def flight_one(sym, h, classify, scale=1.0):
         "low": ({"date": h.index[lo].strftime("%Y-%m-%d"), "px": round(float(c[lo]) * scale, 2)} if (low_seen and not in_top) else None),
         "next_peak": nxt.strftime("%Y-%m"),
         "round_range_months": [round(min(rl) / 21.0, 1), round(max(rl) / 21.0, 1)],
+        "stops": stops,
     }
 
 
@@ -243,7 +283,7 @@ def flight_paths(results, prev=None, now_utc=None):
             if len(h) < 600:
                 out[sym] = {"rounds": 0, "note": "under 2.5 years of history", "ccy": meta.get("ccy") or r.get("csym") or "$"}
                 continue
-            e = flight_one(sym, h, classify, 0.01 if meta.get("pence") else 1.0)
+            e = flight_one(sym, h, classify, 0.01 if meta.get("pence") else 1.0, bool(meta.get("etf")))
             e["ccy"] = meta.get("ccy") or "$"
             out[sym] = e
             done += 1
