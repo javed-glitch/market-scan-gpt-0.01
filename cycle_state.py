@@ -14,13 +14,21 @@ Rules (owner, 20 Nov 2026):
 - an episode ends when the symbol has been out of ADD / DOUBLE DOWN for 2 runs in a row;
 - planned totals stop at the caps (core_total, tactical_total per symbol): the due amount shrinks, then "capped".
 
+FLIGHT PATH (added 18 Dec 2026, owner): the same step also writes state["flight"], one entry per dashboard symbol: how long one full
+market-cycle round (peak to peak, with a deep-fear phase between) has historically taken for that symbol, and where today sits on that
+timeline. It uses the dashboard's own stage rules (classify_cycle read live from cycle_bot.py, so the two never drift apart) applied to
+the symbol's full daily history from Yahoo. EXPERIMENTAL: daily-bar proxy of the bot's 4H stages; few completed rounds for newer
+symbols; a guide, not a timer. Further validation pending (Quant SOP review item).
+
 Safe by design: it never edits cycle_data.json, and any failure leaves the previous cycle_state.json untouched.
 Usage: python cycle_state.py [cycle_data.json] [cycle_state.json]
 """
+import ast
 import datetime as dt
 import json
 import os
 import sys
+import time
 from zoneinfo import ZoneInfo
 
 ZONES = ("ADD", "DOUBLE DOWN")
@@ -102,6 +110,150 @@ def step(prev, results, now_utc):
             "symbols": new}
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Flight path (see docstring)
+# ---------------------------------------------------------------------------------------------------------------------
+TOP_STAGES = {"Thrill", "Euphoria"}
+FEAR_STAGES = {"Capitulation", "Anger", "Depression"}      # strict: a real fear phase, not just Panic
+GAP_DAYS = 40            # same-type phases closer than this many trading days are one phase
+FLIGHT_BUDGET_S = 420    # never hold up the daily job
+
+
+def _load_classifier(path="cycle_bot.py"):
+    """Read classify_cycle and the ETF thresholds straight from cycle_bot.py (no import: importing it would run its registry load)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = open(os.path.join(here, path), encoding="utf-8").read()
+    want = {"ETF_ADD_PCT", "ETF_TRANCHE1_PCT", "ETF_TRANCHE2_PCT"}
+    body = []
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.FunctionDef) and node.name == "classify_cycle":
+            body.append(node)
+        elif isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in want for t in node.targets):
+            body.append(node)
+    ns = {}
+    exec(compile(ast.Module(body=body, type_ignores=[]), path, "exec"), ns)
+    return ns["classify_cycle"]
+
+
+def _registry(path="symbols_last_good.json"):
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = load(os.path.join(here, path), {})
+    return {str(e.get("sym", "")).upper(): e for e in d.get("symbols", []) if isinstance(e, dict)}
+
+
+def _stage_series(h, sym, classify):
+    import numpy as np
+    c = h["Close"]
+    d = c.diff()
+    ag = d.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
+    al = (-d.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+    rsi = 100 - 100 / (1 + ag / al.replace(0, np.nan))
+    ma = c.rolling(200).mean()
+    hi = h["High"].rolling(252, min_periods=252).max()
+    ml = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean()
+    hist = ml - ml.ewm(span=9, adjust=False).mean()
+    out = []
+    for i in range(len(c)):
+        if i < 252 or np.isnan(ma.iloc[i]) or np.isnan(hi.iloc[i]) or np.isnan(rsi.iloc[i]):
+            out.append(None)
+            continue
+        p = (c.iloc[i] - hi.iloc[i]) / hi.iloc[i] * 100
+        out.append(classify(float(rsi.iloc[i]), float(p), bool(c.iloc[i] > ma.iloc[i]), bool(hist.iloc[i] > hist.iloc[i - 1]), sym)[0])
+    return out
+
+
+def _episodes(stages, wanted):
+    eps = []
+    for i, s in enumerate(stages):
+        if s in wanted:
+            if eps and i - eps[-1][1] <= GAP_DAYS:
+                eps[-1][1] = i
+            else:
+                eps.append([i, i])
+    return eps
+
+
+def flight_one(sym, h, classify, scale=1.0):
+    """One symbol: typical peak-to-peak round and today's place on it. Returns a dict, or {"rounds": 0, ...} if history is too short."""
+    import numpy as np
+    st = _stage_series(h, sym, classify)
+    c = h["Close"].values
+    n = len(c)
+    seq = sorted([(a, b, "T") for a, b in _episodes(st, TOP_STAGES)] + [(a, b, "F") for a, b in _episodes(st, FEAR_STAGES)])
+    col = []
+    for e in seq:
+        if col and col[-1][2] == e[2]:
+            col[-1] = (col[-1][0], e[1], e[2])
+        else:
+            col.append(e)
+    peaks = [a + int(np.argmax(c[a:b + 1])) for a, b, k in col if k == "T"]
+    if len(peaks) < 2:
+        return {"rounds": 0, "note": "not enough history for a full round yet"}
+    rl = [peaks[i + 1] - peaks[i] for i in range(len(peaks) - 1)]
+    lowfr = [int(np.argmin(c[peaks[i]:peaks[i + 1] + 1])) / rl[i] for i in range(len(rl))]
+    med = float(np.median(rl)) / 21.0                    # months (21 trading days)
+    lowpos = float(np.median(lowfr))
+    pk = peaks[-1]
+    el = (n - 1 - pk) / 21.0
+    lastT = [e for e in col if e[2] == "T"][-1]
+    in_top = col[-1][2] == "T" and (n - 1 - lastT[1]) <= 20
+    lo = pk + int(np.argmin(c[pk:]))
+    low_seen = (col[-1][2] == "F") or ((c[-1] / c[lo] - 1) > 0.25 and lo < n - 5)
+    d_pk = h.index[pk].to_pydatetime()
+    nxt = d_pk + dt.timedelta(days=med * 30.4)
+    rounds = len(rl)
+    return {
+        "rounds": rounds, "conf": "solid" if rounds >= 8 else ("fair" if rounds >= 4 else "low"),
+        "typical_months": round(med, 1), "usual_low_pct": round(lowpos * 100), "usual_low_months": round(lowpos * med, 1),
+        "peak": {"date": h.index[pk].strftime("%Y-%m-%d"), "px": round(float(c[pk]) * scale, 2)},
+        "now_px": round(float(c[-1]) * scale, 2), "below_peak_pct": round((float(c[-1]) / float(c[pk]) - 1) * 100, 1),
+        "months_since_peak": round(el, 1), "through_pct": round(el / med * 100),
+        "in_top": bool(in_top),
+        "low": ({"date": h.index[lo].strftime("%Y-%m-%d"), "px": round(float(c[lo]) * scale, 2)} if (low_seen and not in_top) else None),
+        "next_peak": nxt.strftime("%Y-%m"),
+        "round_range_months": [round(min(rl) / 21.0, 1), round(max(rl) / 21.0, 1)],
+    }
+
+
+def flight_paths(results, prev=None, now_utc=None):
+    """Flight path for every symbol on the dashboard. Keeps the previous entry for any symbol that fails; never raises."""
+    t0 = time.time()
+    old = ((prev or {}).get("symbols") or {}) if isinstance(prev, dict) else {}
+    out = dict(old)
+    try:
+        import yfinance as yf
+        classify = _load_classifier()
+        reg = _registry()
+    except Exception as ex:
+        print("cycle_state: flight skipped (%s)" % ex)
+        return prev
+    done = 0
+    for r in results:
+        sym = (r.get("symbol") or "").upper()
+        if not sym:
+            continue
+        if time.time() - t0 > FLIGHT_BUDGET_S:
+            print("cycle_state: flight time budget reached, kept earlier entries for the rest")
+            break
+        try:
+            meta = reg.get(sym, {})
+            code = meta.get("yahoo") or sym
+            h = yf.Ticker(code).history(period="max", auto_adjust=False).dropna(subset=["Close", "High"])
+            h.index = h.index.tz_localize(None)
+            if len(h) < 600:
+                out[sym] = {"rounds": 0, "note": "under 2.5 years of history", "ccy": meta.get("ccy") or r.get("csym") or "$"}
+                continue
+            e = flight_one(sym, h, classify, 0.01 if meta.get("pence") else 1.0)
+            e["ccy"] = meta.get("ccy") or "$"
+            out[sym] = e
+            done += 1
+        except Exception as ex:
+            print("cycle_state: flight failed for %s (%s)" % (sym, ex))
+    print("cycle_state: flight paths for %d symbols (%d s)" % (done, time.time() - t0))
+    return {"asOf": (now_utc or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "method": "peak to peak, daily bars, dashboard stage rules; experimental, validation pending", "symbols": out}
+
+
 def main(argv):
     src = argv[1] if len(argv) > 1 else "cycle_data.json"
     dst = argv[2] if len(argv) > 2 else "cycle_state.json"
@@ -111,6 +263,14 @@ def main(argv):
         return 0
     prev = load(dst, {})
     state = step(prev, data["results"], dt.datetime.now(dt.timezone.utc))
+    try:
+        fl = flight_paths(data["results"], (prev or {}).get("flight"))
+        if fl:
+            state["flight"] = fl
+    except Exception as ex:
+        print("cycle_state: flight skipped (%s)" % ex)
+        if (prev or {}).get("flight"):
+            state["flight"] = prev["flight"]
     tmp = dst + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=1, sort_keys=True)
