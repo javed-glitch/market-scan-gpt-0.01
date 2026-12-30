@@ -1,26 +1,26 @@
 {
- "asOf": "2026-12-30T15:37:29Z",
+ "asOf": "2026-12-30T18:43:36Z",
  "flight": {
-  "asOf": "2026-12-30T15:37:38Z",
+  "asOf": "2026-12-30T18:43:44Z",
   "method": "peak to peak, daily bars, dashboard stage rules; experimental, validation pending",
   "symbols": {
    "AMAT": {
     "base": {
-     "date": "2026-12-30",
-     "px": 290.0
+     "date": "2026-12-15",
+     "px": 290.13
     },
-    "below_peak_pct": -59.9,
+    "below_peak_pct": -59.8,
     "ccy": "$",
     "climb_pct": 0,
     "conf": "solid",
     "in_top": false,
     "low": {
-     "date": "2026-12-30",
-     "px": 290.0
+     "date": "2026-12-15",
+     "px": 290.13
     },
     "months_since_peak": 6.0,
     "next_peak": "2028-06",
-    "now_px": 290.0,
+    "now_px": 290.41,
     "peak": {
      "date": "2026-06-30",
      "px": 723.0
@@ -49,9 +49,9 @@
      "date": "2026-11-05",
      "px": 404.4
     },
-    "below_peak_pct": -26.4,
+    "below_peak_pct": -27.1,
     "ccy": "$",
-    "climb_pct": 30,
+    "climb_pct": 28,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -60,7 +60,7 @@
     },
     "months_since_peak": 2.8,
     "next_peak": "2028-06",
-    "now_px": 477.71,
+    "now_px": 473.4,
     "peak": {
      "date": "2026-10-06",
      "px": 649.42
@@ -88,9 +88,9 @@
      "date": "2026-11-20",
      "px": 19.28
     },
-    "below_peak_pct": -62.7,
+    "below_peak_pct": -62.9,
     "ccy": "$",
-    "climb_pct": 12,
+    "climb_pct": 11,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -99,7 +99,7 @@
     },
     "months_since_peak": 14.4,
     "next_peak": "2027-08",
-    "now_px": 24.85,
+    "now_px": 24.72,
     "peak": {
      "date": "2025-10-15",
      "px": 66.68
@@ -133,9 +133,9 @@
      "date": "2026-11-05",
      "px": 291.53
     },
-    "below_peak_pct": -17.6,
+    "below_peak_pct": -18.0,
     "ccy": "$",
-    "climb_pct": 55,
+    "climb_pct": 54,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -144,7 +144,7 @@
     },
     "months_since_peak": 7.0,
     "next_peak": "2028-06",
-    "now_px": 396.91,
+    "now_px": 394.69,
     "peak": {
      "date": "2026-06-02",
      "px": 481.57
@@ -165,9 +165,9 @@
      "date": "2026-11-20",
      "px": 142.39
     },
-    "below_peak_pct": -39.5,
+    "below_peak_pct": -40.0,
     "ccy": "$",
-    "climb_pct": 33,
+    "climb_pct": 32,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -176,7 +176,7 @@
     },
     "months_since_peak": 6.3,
     "next_peak": "2027-11",
-    "now_px": 209.32,
+    "now_px": 207.65,
     "peak": {
      "date": "2026-06-22",
      "px": 345.85
@@ -209,7 +209,7 @@
      "date": "2026-10-07",
      "px": 50.65
     },
-    "below_peak_pct": -34.6,
+    "below_peak_pct": -34.5,
     "ccy": "$",
     "climb_pct": 13,
     "conf": "low",
@@ -220,7 +220,7 @@
     },
     "months_since_peak": 6.4,
     "next_peak": "2027-11",
-    "now_px": 54.91,
+    "now_px": 55.03,
     "peak": {
      "date": "2026-06-18",
      "px": 84.02
@@ -249,9 +249,9 @@
      "date": "2026-12-14",
      "px": 83.7
     },
-    "below_peak_pct": -70.3,
+    "below_peak_pct": -70.7,
     "ccy": "$",
-    "climb_pct": 3,
+    "climb_pct": 2,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -260,7 +260,7 @@
     },
     "months_since_peak": 6.3,
     "next_peak": "2027-05",
-    "now_px": 89.81,
+    "now_px": 88.5,
     "peak": {
      "date": "2026-06-22",
      "px": 302.52
@@ -290,15 +290,15 @@
      "date": "2026-12-22",
      "px": 523.29
     },
-    "below_peak_pct": -20.1,
+    "below_peak_pct": -20.7,
     "ccy": "\u00a3",
-    "climb_pct": 8,
+    "climb_pct": 5,
     "conf": "fair",
     "in_top": false,
     "low": null,
     "months_since_peak": 0.3,
     "next_peak": "2028-03",
-    "now_px": 535.07,
+    "now_px": 530.95,
     "peak": {
      "date": "2026-12-18",
      "px": 669.54
@@ -328,9 +328,9 @@
      "date": "2026-12-15",
      "px": 262.57
     },
-    "below_peak_pct": -30.0,
+    "below_peak_pct": -30.2,
     "ccy": "$",
-    "climb_pct": 14,
+    "climb_pct": 13,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -339,7 +339,7 @@
     },
     "months_since_peak": 7.6,
     "next_peak": "2035-08",
-    "now_px": 281.71,
+    "now_px": 281.18,
     "peak": {
      "date": "2026-05-13",
      "px": 402.62
@@ -369,9 +369,9 @@
      "date": "2026-11-25",
      "px": 70.15
     },
-    "below_peak_pct": -7.5,
+    "below_peak_pct": -7.9,
     "ccy": "\u00a3",
-    "climb_pct": 55,
+    "climb_pct": 52,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -380,7 +380,7 @@
     },
     "months_since_peak": 2.8,
     "next_peak": "2027-05",
-    "now_px": 77.65,
+    "now_px": 77.24,
     "peak": {
      "date": "2026-10-06",
      "px": 83.91
@@ -401,9 +401,9 @@
      "date": "2026-11-25",
      "px": 46.0
     },
-    "below_peak_pct": -6.6,
+    "below_peak_pct": -7.1,
     "ccy": "\u00a3",
-    "climb_pct": 55,
+    "climb_pct": 52,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -412,7 +412,7 @@
     },
     "months_since_peak": 2.8,
     "next_peak": "2027-06",
-    "now_px": 50.43,
+    "now_px": 50.2,
     "peak": {
      "date": "2026-10-06",
      "px": 54.02
@@ -433,15 +433,15 @@
      "date": "2026-11-20",
      "px": 49.85
     },
-    "below_peak_pct": -26.8,
+    "below_peak_pct": -27.3,
     "ccy": "$",
-    "climb_pct": 8,
+    "climb_pct": 7,
     "conf": "solid",
     "in_top": false,
     "low": null,
     "months_since_peak": 7.7,
     "next_peak": "2028-04",
-    "now_px": 51.51,
+    "now_px": 51.19,
     "peak": {
      "date": "2026-05-08",
      "px": 70.42
@@ -481,7 +481,7 @@
     },
     "months_since_peak": 6.9,
     "next_peak": "2028-09",
-    "now_px": 158.36,
+    "now_px": 158.21,
     "peak": {
      "date": "2026-06-04",
      "px": 316.43
@@ -510,7 +510,7 @@
      "date": "2026-11-20",
      "px": 594.51
     },
-    "below_peak_pct": -42.1,
+    "below_peak_pct": -42.4,
     "ccy": "$",
     "climb_pct": 17,
     "conf": "solid",
@@ -521,7 +521,7 @@
     },
     "months_since_peak": 6.2,
     "next_peak": "2028-05",
-    "now_px": 702.5,
+    "now_px": 698.92,
     "peak": {
      "date": "2026-06-25",
      "px": 1213.56
@@ -550,9 +550,9 @@
      "date": "2026-12-15",
      "px": 119.22
     },
-    "below_peak_pct": -42.7,
+    "below_peak_pct": -42.9,
     "ccy": "$",
-    "climb_pct": 15,
+    "climb_pct": 14,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -561,7 +561,7 @@
     },
     "months_since_peak": 2.8,
     "next_peak": "2028-11",
-    "now_px": 137.2,
+    "now_px": 136.56,
     "peak": {
      "date": "2026-10-06",
      "px": 239.24
@@ -589,9 +589,9 @@
    "PAYS": {
     "base": {
      "date": "2026-12-30",
-     "px": 14.91
+     "px": 14.68
     },
-    "below_peak_pct": -9.9,
+    "below_peak_pct": -11.3,
     "ccy": "$",
     "climb_pct": 0,
     "conf": "solid",
@@ -599,7 +599,7 @@
     "low": null,
     "months_since_peak": 0.3,
     "next_peak": "2028-09",
-    "now_px": 14.91,
+    "now_px": 14.68,
     "peak": {
      "date": "2026-12-21",
      "px": 16.55
@@ -637,10 +637,10 @@
     "low": null,
     "months_since_peak": 0.0,
     "next_peak": "2027-07",
-    "now_px": 214.43,
+    "now_px": 210.45,
     "peak": {
      "date": "2026-12-30",
-     "px": 214.43
+     "px": 210.45
     },
     "round_range_months": [
      2.7,
@@ -658,9 +658,9 @@
      "date": "2026-11-25",
      "px": 55.51
     },
-    "below_peak_pct": -29.5,
+    "below_peak_pct": -29.9,
     "ccy": "\u00a3",
-    "climb_pct": 28,
+    "climb_pct": 27,
     "conf": "low",
     "in_top": false,
     "low": {
@@ -669,7 +669,7 @@
     },
     "months_since_peak": 6.3,
     "next_peak": "2028-07",
-    "now_px": 66.41,
+    "now_px": 65.99,
     "peak": {
      "date": "2026-06-22",
      "px": 94.19
@@ -699,9 +699,9 @@
      "date": "2026-07-29",
      "px": 298.32
     },
-    "below_peak_pct": -21.7,
+    "below_peak_pct": -21.5,
     "ccy": "$",
-    "climb_pct": 44,
+    "climb_pct": 45,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -710,7 +710,7 @@
     },
     "months_since_peak": 12.4,
     "next_peak": "2026-12",
-    "now_px": 383.51,
+    "now_px": 384.36,
     "peak": {
      "date": "2025-12-16",
      "px": 489.88
@@ -738,9 +738,9 @@
      "date": "2026-11-25",
      "px": 101.55
     },
-    "below_peak_pct": -1.6,
+    "below_peak_pct": -2.2,
     "ccy": "\u00a3",
-    "climb_pct": 83,
+    "climb_pct": 77,
     "conf": "solid",
     "in_top": false,
     "low": {
@@ -749,7 +749,7 @@
     },
     "months_since_peak": 2.6,
     "next_peak": "2027-06",
-    "now_px": 110.25,
+    "now_px": 109.58,
     "peak": {
      "date": "2026-10-12",
      "px": 112.01
@@ -767,18 +767,18 @@
    },
    "ZETA": {
     "base": {
-     "date": "2026-03-27",
-     "px": 14.55
+     "date": "2026-12-28",
+     "px": 36.55
     },
-    "below_peak_pct": -4.6,
+    "below_peak_pct": -6.0,
     "ccy": "$",
-    "climb_pct": 100,
+    "climb_pct": 1,
     "conf": "low",
-    "in_top": true,
+    "in_top": false,
     "low": null,
     "months_since_peak": 0.3,
     "next_peak": "2028-01",
-    "now_px": 37.12,
+    "now_px": 36.58,
     "peak": {
      "date": "2026-12-18",
      "px": 38.92
