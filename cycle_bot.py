@@ -98,9 +98,9 @@ PENCE_SYMBOLS = {s for s, e in _META.items() if e.get("pence")}
 # Shown together on their own Telegram page, after the stocks.
 ETF_PAGE_SYMBOLS = {s for s, e in _META.items() if e.get("etf")}
 
-# Index-ETF cycle thresholds (VUSA/ISUS/ISWD only) — mirrors quant-server.
+# Index-ETF cycle thresholds (VUSA/ISUS only) — mirrors quant-server.
 # ADD = Denial, DOUBLE DOWN tranche 1 = Anger (-6%, RSI<35), tranche 2 = Capitulation (-8%, RSI<35).
-ETF_ADD_PCT = {"VUSA": -3.0, "ISUS": -4.0, "ISWD": -4.0}
+ETF_ADD_PCT = {"VUSA": -3.0, "ISUS": -4.0}
 ETF_TRANCHE1_PCT = -6.0
 ETF_TRANCHE2_PCT = -8.0
 
@@ -477,8 +477,8 @@ def build_cycle_table(page_results):
             lines.append(f"  → {', '.join(syms)}")
     if any(r["symbol"] in ETF_ADD_PCT for r in page_results):
         lines += ["-"*len(header),
-                  "ETF rules (VUSA/ISUS/ISWD):",
-                  "ADD -3% VUSA, -4% ISUS/ISWD, RSI<40",
+                  "ETF rules (VUSA/ISUS):",
+                  "ADD -3% VUSA, -4% ISUS, RSI<40",
                   "DD -6% / -8%, RSI<35"]
     return "\n".join(lines)
 
